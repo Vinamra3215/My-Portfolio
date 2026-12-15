@@ -70,15 +70,23 @@ const fadeObserver = new IntersectionObserver((entries) => {
 fadeEls.forEach(el => fadeObserver.observe(el));
 
 // ========== BLOG TOGGLE ==========
-function openBlog() {
-  document.getElementById('blog-teaser').style.display = 'none';
-  document.getElementById('blog-article').style.display = 'block';
+function openBlog(postId = 'ebullient') {
+  const teasers = document.getElementById('blog-teasers');
+  if (teasers) teasers.style.display = 'none';
+  document.querySelectorAll('.blog-article').forEach(article => {
+    article.style.display = 'none';
+  });
+  const target = document.getElementById(`blog-article-${postId}`);
+  if (target) target.style.display = 'block';
   document.getElementById('blog').scrollIntoView({ behavior: 'smooth' });
 }
 
 function closeBlog() {
-  document.getElementById('blog-article').style.display = 'none';
-  document.getElementById('blog-teaser').style.display = 'block';
+  document.querySelectorAll('.blog-article').forEach(article => {
+    article.style.display = 'none';
+  });
+  const teasers = document.getElementById('blog-teasers');
+  if (teasers) teasers.style.display = 'grid';
   document.getElementById('blog').scrollIntoView({ behavior: 'smooth' });
 }
 

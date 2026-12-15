@@ -832,11 +832,30 @@ nav {
 }
 
 /* BLOG */
+.blog-teasers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
 .blog-teaser {
   border: 1px solid var(--border);
   background: var(--bg-2);
   padding: 2rem;
   max-width: 760px;
+}
+
+.blog-teasers-grid .blog-teaser {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.blog-teasers-grid .blog-teaser:hover {
+  border-color: rgba(0, 255, 204, 0.3);
+  background: var(--bg-3);
 }
 
 .blog-teaser h3 {

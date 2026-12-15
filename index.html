@@ -627,16 +627,202 @@
         <div class="section-line"></div>
       </div>
 
-      <!-- Blog Teaser Card -->
-      <div class="blog-teaser fade-up" id="blog-teaser">
-        <h3>Multi-Regime Quantitative Trading on Anonymized Time-Series</h3>
-        <p>How we designed a systematic trading framework using volatility regime detection, adaptive indicators, and
-          priority-based strategy selection to achieve 32% annualized returns at Inter IIT Tech Meet 14.0.</p>
-        <button class="btn btn-primary" onclick="openBlog()">Read Full Post →</button>
+      <!-- Blog Teaser Cards -->
+      <div class="blog-teasers-grid" id="blog-teasers">
+        <div class="blog-teaser fade-up" id="blog-teaser-lpl">
+          <div>
+            <p class="blog-meta-line">
+              <span class="blog-tag">QUANTITATIVE FINANCE · INTER IIT TECH MEET 15.0</span>
+            </p>
+            <h3>Advisor Investment Transition Workbench: After-Tax, Risk-Aware Portfolio Evaluation</h3>
+            <p>How we built a 55-engine deterministic financial platform across 9 asset classes, 706 securities, and
+              10,000 synthetic households to answer whether switching investments truly beats staying put after taxes,
+              surrender charges, and downside risk.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBlog('lpl')" style="align-self:flex-start;">Read Full Post →</button>
+        </div>
+
+        <div class="blog-teaser fade-up" id="blog-teaser-ebullient">
+          <div>
+            <p class="blog-meta-line">
+              <span class="blog-tag">QUANTITATIVE FINANCE · INTER IIT TECH MEET 14.0</span>
+            </p>
+            <h3>Multi-Regime Quantitative Trading on Anonymized Time-Series</h3>
+            <p>How we designed a systematic trading framework using volatility regime detection, adaptive indicators, and
+              priority-based strategy selection to achieve 32% annualized returns at Inter IIT Tech Meet 14.0.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openBlog('ebullient')" style="align-self:flex-start;">Read Full Post →</button>
+        </div>
       </div>
 
-      <!-- Full Blog Article (hidden initially) -->
-      <article class="blog-article" id="blog-article" style="display:none;">
+      <!-- Full Blog Article: LPL Financial (hidden initially) -->
+      <article class="blog-article" id="blog-article-lpl" style="display:none;">
+        <button class="btn btn-ghost" onclick="closeBlog()" style="margin-bottom:2rem;">← Back to Blog</button>
+
+        <h1>Advisor Investment Transition Workbench: After-Tax, Risk-Aware Portfolio Evaluation</h1>
+
+        <p class="blog-meta-line">
+          <span class="blog-tag">QUANTITATIVE FINANCE · WEALTH MANAGEMENT</span> · 
+          <span style="color:var(--text-dim); font-size:0.75rem;">Inter IIT Tech Meet 15.0 — LPL Financial Challenge</span>
+        </p>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:2rem 0;">
+
+        <h2>I. Introduction</h2>
+        <p>When an advisor evaluates moving a client from a <strong>Current Investment (CI)</strong> to a
+          <strong>Proposed Investment (PI)</strong> — whether shifting brokerage holdings into advisory programs, rolling
+          over a Traditional IRA to a Roth, or replacing mutual funds and annuities — higher headline returns alone do not
+          establish client value. Selling triggers immediate capital-gains taxes, exit or surrender charges, market value
+          adjustments (MVAs), transaction fees, and recurring advisory fee spreads, while retirement withdrawals and
+          required minimum distributions (RMDs) unfold over decades.</p>
+        <p>For the <strong>LPL Financial Challenge</strong> at Inter IIT Tech Meet 15.0, we engineered the
+          <strong>LPL Financial Workbench</strong> (Team 8914): a local full-stack decision platform spanning
+          <strong>157 Python files</strong> (<strong>55 calculation engines</strong>, <strong>19 research pipelines</strong>),
+          <strong>75 JavaScript modules</strong>, and a bundled <strong>~500 MB SQLite research database</strong>
+          (<strong>494 tables</strong>, <strong>706 researched securities</strong>, and <strong>10,000 synthetic households</strong>
+          covering <strong>45,139 portfolios</strong> and <strong>402,029 holdings</strong>) to answer one core question:
+          <em>after all costs, taxes, risks, and retirement cash flows, is the proposed move truly better for the client?</em></p>
+
+        <h2>II. Five-Layer Architecture &amp; Fair-Test Design</h2>
+        <p>Heavy market research runs offline, while live advisor sessions perform deterministic lookups and exact
+          accounting across five layers:</p>
+        <ul>
+          <li><strong>1. Input &amp; Ingestion</strong> → Normalizes portfolio CSV/JSON files and 239-field household
+            records using deterministic alias rules first, with optional schema-validated column mapping (Groq) that never
+            sees client values; parent totals are preserved independently and missing numbers stay blank (never silently
+            zeroed).</li>
+          <li><strong>2. Asset &amp; Product Intelligence</strong> → Joins each holding across 9 asset families to dated
+            historical returns, 30-year forward paths (2027–2056), expense ratios, surrender schedules, and joint
+            monthly covariance matrices.</li>
+          <li><strong>3. Client Financial Evaluation</strong> → Projects <code>Keep CI</code>, <code>50% Partial Transition</code>
+            (independently priced on retained tax basis), and <code>Full PI</code> on a single annual after-tax real-dollar
+            ledger (end-2026 purchasing power), including terminal deferred-gain liquidation tax.</li>
+          <li><strong>4. Comparison &amp; Universal PI Suggestion</strong> → Screens up to 33 policy-constrained
+            allocations <code>w = (1 − θ) w_CI + θ w_target</code> within client equity, single-stock, crypto, and
+            liquidity caps, then ranks all feasible options by CRRA certainty-equivalent wealth.</li>
+          <li><strong>5. Advisor Interface &amp; Audited Export</strong> → Outputs fixed-schema CSV/JSON evidence and a
+            5-page investor-ready PDF proposal verified against the results ledger by a local privacy and figure-audit
+            checker (<strong>Laya</strong>).</li>
+        </ul>
+
+        <h2>III. Nine Asset Families &amp; Look-Ahead-Free Research</h2>
+        <p>Rather than applying one forecast model across every asset class, we built dated datasets and evaluated
+          competing models strictly on chronological out-of-sample holdouts:</p>
+        <ul>
+          <li><strong>IRA &amp; Equities</strong> → Tested 42 models across 18 funds (2010–2026): a walk-forward
+            <strong>Random Forest</strong> cut 12-month SPDR S&amp;P 500 RMSE to <strong>5.9 pp</strong> (vs. 7.4 pp
+            historical mean and 15.8 pp ARIMAX). Across <strong>518 S&amp;P 500 / Nasdaq 100 stocks</strong> and 17 index
+            funds (20,791 scored stock forecasts), an equal-weight fundamental + institutional CMA ensemble hit
+            <strong>15.78 pp</strong> RMSE on Vanguard S&amp;P 500, matching Goldman Sachs (15.71 pp) and beating BofA
+            and Morgan Stanley.</li>
+          <li><strong>Mutual Funds &amp; Real Estate</strong> → Across 1,403 fund-years, the <strong>Fama–French
+            five-factor model (FF5)</strong> achieved the lowest annual RMSE (<strong>15.9 pp</strong>) and
+            <strong>74.4%</strong> sign accuracy; ex-dividend NAV reinvestment removed up to 1 pp/yr of payout bias.
+            Listed REITs used a 4-model average (<strong>10.9%</strong> OOS R²), while smoothed appraisal-based private
+            REITs (4.1% measured volatility) were modeled separately (<strong>57.5%</strong> OOS R²).</li>
+          <li><strong>Bonds, Cash &amp; Annuities</strong> → A Nelson–Siegel yield-plus-rolldown-minus-credit-loss
+            building block beat the trailing-5-year benchmark on <strong>17 of 20 bond funds</strong> with
+            <strong>94.8%</strong> EWMA coverage; pass-through regressions linked deposit/CD yields to Treasury bill
+            paths (R² 0.72–0.77); annuity contracts modeled surrender schedules, 10% free withdrawals, MVAs, and
+            SSA-life-table SPIA pricing.</li>
+          <li><strong>Gold &amp; Look-Ahead-Free Sentiment</strong> → <strong>GARCH(1,1)-t</strong> captured 92.2–95.2%
+            of daily moves across 12 gold funds. To prevent hindsight leakage, headlines were scored using frozen models
+            whose training cutoffs predate the test periods (<strong>Dec 2009</strong> for gold, <strong>Dec 2016</strong>
+            for crypto): combining AI mask-prompt scores with lagged CFTC gold positioning cut 1-month SPDR Gold RMSE
+            from <strong>4.10 pp to 3.87 pp</strong>, while rescoring <strong>105,290</strong> crypto headlines lifted
+            Bitcoin 12-month directional accuracy from <strong>23.5% to 52.9%</strong>.</li>
+          <li><strong>Rebalancing &amp; Stop-Loss Discipline</strong> → Tolerance-band rebalancing
+            (<code>rebalance.py</code>) matched <strong>47/47</strong> independent replay checks and reduced 60/30/10
+            max drawdown from <strong>21.5% to 19.3%</strong>. Across 28 instruments (2020–2025), a <strong>5%</strong>
+            month-end trailing drawdown trigger (<code>stop_loss.py</code>) identified <strong>+13.7 pp</strong> higher
+            loss continuation and proposed <code>CVaR95</code>-minimizing swaps across 556 instruments.</li>
+        </ul>
+
+        <h2>IV. Tax Intelligence, CRRA Objective &amp; Decision Gate</h2>
+        <p>The tax engine (<code>tax_policy.py</code>) models enacted 2026 federal and 51-jurisdiction state schedules,
+          2027 IRS Rev. Proc. 2026-35 thresholds, and CPI-minus-0.25-pt chained indexing through 2056 (0.74% average
+          historical error over 2016–2025), alongside special rules: 28% collectibles cap on physical gold trusts,
+          Section 1256 (60/40) on leveraged commodity funds, incremental Traditional IRA distributions, and RMDs at age
+          73/75. One-time cash withdrawals solve <code>G − F(G) − T(G) − P(G) = N</code> to the cent before re-ranking
+          the remaining portfolio.</p>
+        <p>Candidates passing the feasibility gate are ranked in <code>household_objective.py</code> by <strong>CRRA
+          certainty-equivalent wealth</strong> with risk-aversion <code>γ ∈ {8, 4, 2}</code>, paired with
+          <strong>5th-percentile downside (P5)</strong>, <strong>4,000-path sequence-risk depletion simulation</strong>,
+          and six sensitivity checks (<code>γ ×0.5/×2</code>, <code>volatility −20%/+25%</code>, and
+          <code>growth ±1 pp/yr</code>). Ties within 1% or rank reversals are flagged as a <em>close call</em>, and
+          missing basis or contract terms block ranking rather than forcing a switch.</p>
+
+        <h2>V. Experimental Results &amp; Representative Cases</h2>
+
+        <h3>Case A: $500k Taxable Switch (60/40 → 80/20 VTI/BND, 70% Basis, $7,310 Switch Cost)</h3>
+        <div style="overflow-x:auto; margin:1.5rem 0;">
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Horizon</th>
+                <th>CI Net End</th>
+                <th>PI Net End</th>
+                <th>PI − CI</th>
+                <th>Break-Even</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Year</td><td>$526,590</td><td>$531,635</td><td>+$5,045</td><td>May 2026</td></tr>
+              <tr><td>3 Years</td><td>$755,521</td><td>$813,300</td><td>+$57,779</td><td>Jan 2024</td></tr>
+              <tr><td>5 Years</td><td>$647,860</td><td>$705,333</td><td>+$57,473</td><td>Nov 2023</td></tr>
+              <tr><td>10 Years</td><td>$1,227,272</td><td>$1,461,508</td><td>+$234,236</td><td>Dec 2016</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>At 70% cost basis the $7,310 transition ($7,290 tax + $20 trading) pays back quickly, whereas dropping basis
+          to 40% doubles the switch cost to ~$14,600 and flips the 1-year outcome negative — demonstrating why verified
+          cost basis is a mandatory gate.</p>
+
+        <h3>Case B: $700k Synthetic Household 1456 (30-Year Real After-Tax Ledger, γ = 4)</h3>
+        <div style="overflow-x:auto; margin:1.5rem 0;">
+          <table class="metrics-table">
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Median Wealth</th>
+                <th>Certainty Equivalent</th>
+                <th>5th Percentile (P5)</th>
+                <th>Volatility</th>
+                <th>Rank</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>PI-2 at 50%</td><td>$1,264,504</td><td>$1,008,670</td><td>$667,707</td><td>7.1%</td><td>1</td></tr>
+              <tr><td>CI 50/40/10</td><td>$1,364,433</td><td>$994,789</td><td>$641,307</td><td>8.4%</td><td>2</td></tr>
+              <tr><td>PI-2 30/50/20</td><td>$1,160,158</td><td>$994,489</td><td>$684,772</td><td>5.9%</td><td>3</td></tr>
+              <tr><td>PI-1 90/10</td><td>$1,712,016</td><td>$746,816</td><td>$503,740</td><td>13.6%</td><td>7</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ranking by median wealth alone would pick <strong>PI-1 (90/10)</strong> at $1.712M, yet its 13.6% volatility
+          and $503.7k downside push it to <strong>rank 7 (last)</strong> on certainty equivalent. Meanwhile, because the
+          leader flips across sensitivity perturbations, the workbench flags a <strong>close call</strong> for advisor
+          review. Across the full codebase, all <strong>512+ repository tests</strong> and <strong>108/108</strong>
+          audited narrative paragraphs passed figure-ledger verification.</p>
+
+        <h2>VI. Key Takeaways</h2>
+        <ul>
+          <li><strong>Costs &amp; Basis Decide Short-Horizon Viability</strong>: Upfront capital-gains tax, surrender
+            schedules, and MVA clauses frequently outweigh gross return spreads over 1–3 year horizons.</li>
+          <li><strong>Risk-Adjusted Utility Beats Median Chasing</strong>: Certainty-equivalent ranking plus P5 and
+            sequence-risk depletion checks protect retirees from high-variance allocations that look best on average.</li>
+          <li><strong>Deterministic Math + Local Guardrails</strong>: Python engines own 100% of calculations, while the
+            bundled local <strong>Laya</strong> model enforces PII redaction and rejects any narrative figure absent
+            from the computed CSV ledger.</li>
+          <li><strong>Honest Abstention Is a First-Class Output</strong>: Retaining the CI or withholding a ranking when
+            basis, filing status, or contract terms are missing prevents forced, unsuitable recommendations.</li>
+        </ul>
+
+        <hr>
+      </article>
+
+      <!-- Full Blog Article: Ebullient Securities (hidden initially) -->
+      <article class="blog-article" id="blog-article-ebullient" style="display:none;">
         <button class="btn btn-ghost" onclick="closeBlog()" style="margin-bottom:2rem;">← Back to Blog</button>
 
         <h1>Multi-Regime Quantitative Trading on Anonymized Time-Series</h1>
